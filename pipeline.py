@@ -326,7 +326,7 @@ def trim_and_normalize(path, good_ranges, out_path, target_w=1080, target_h=1920
 
     vf_chain = [
         f"select='{select_expr}'",
-        f"scale={target_w}:{target_h}:force_original_aspect_ratio=decrease",
+        f"scale={target_w}:{target_h}:force_original_aspect_ratio=decrease:flags=fast_bilinear",
         f"pad={target_w}:{target_h}:(ow-iw)/2:(oh-ih)/2:color=black",
         "setpts=N/FRAME_RATE/TB",
     ]
@@ -340,11 +340,15 @@ def trim_and_normalize(path, good_ranges, out_path, target_w=1080, target_h=1920
     vf = ",".join(vf_chain)
     af = f"aselect='{select_expr}',asetpts=N/SR/TB"
 
+    # -threads 1 e preset ultrafast: reduzem bastante o pico de memória do
+    # ffmpeg (importante em hospedagens com pouca RAM, como o plano
+    # gratuito do Render, que tem só 512MB). Fica um pouco mais lento, mas
+    # evita o processo ser encerrado por estourar o limite de memória.
     cmd = [
-        "ffmpeg", "-y", "-i", path,
+        "ffmpeg", "-y", "-threads", "1", "-i", path,
         "-vf", vf, "-af", af,
         "-r", str(fps),
-        "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
+        "-c:v", "libx264", "-preset", "ultrafast", "-crf", "26", "-threads", "1",
         "-c:a", "aac", "-ar", "44100",
         out_path,
     ]
@@ -374,10 +378,13 @@ def concat_clips(clip_paths, out_path):
         with os.fdopen(fd, "w") as f:
             for p in clip_paths:
                 f.write(f"file '{os.path.abspath(p)}'\n")
+        # -c copy: como os clipes já foram normalizados (mesmo codec/
+        # resolução/fps) na etapa anterior, dá para só "colar" os arquivos
+        # sem decodificar/recodificar de novo. É muito mais rápido e usa
+        # bem menos memória — importante em hospedagens com pouca RAM.
         cmd = [
             "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", list_path,
-            "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
-            "-c:a", "aac", "-ar", "44100",
+            "-c", "copy",
             out_path,
         ]
         rc, out, err = run(cmd)
