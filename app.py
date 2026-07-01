@@ -307,7 +307,12 @@ def _render_job(job_id, orientation, video_title):
     job = JOBS[job_id]
     job["status"] = "renderizando"
     try:
-        target_w, target_h = (1080, 1920) if orientation == "vertical" else (1920, 1080)
+        # Resolução reduzida de propósito: o plano gratuito do Render tem só
+        # 512MB de RAM, e decodificar vídeo 4K consome muita memória. Usar
+        # uma resolução menor evita que o serviço estoure o limite e reinicie
+        # no meio do processamento. Ainda fica com boa qualidade para
+        # Reels/Shorts/YouTube.
+        target_w, target_h = (720, 1280) if orientation == "vertical" else (1280, 720)
 
         ordered = sorted(
             job["clips"],
