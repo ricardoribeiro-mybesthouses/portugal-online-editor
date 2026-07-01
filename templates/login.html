@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrar — Portugal Online</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="login-body">
+<div class="login-box">
+  <div class="brand" style="margin-bottom:18px">🇵🇹 Portugal Online <span>editor automático</span></div>
+  <form method="POST">
+    <label>Senha de acesso
+      <input type="password" name="password" autofocus required>
+    </label>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    <button type="submit">Entrar</button>
+  </form>
+</div>
+</body>
+</html>

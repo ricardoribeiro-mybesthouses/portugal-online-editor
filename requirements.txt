@@ -1,0 +1,2 @@
+flask>=3.0
+# opencv-python-headless>=4.9  # só necessário se usar a função legada analyze_clip (não usada por padrão)

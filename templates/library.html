@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meus vídeos — Portugal Online</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">🇵🇹 Portugal Online <span>editor automático</span></div>
+  <a href="/logout" class="logout-link">Sair</a>
+</header>
+
+<main class="container">
+  <div class="nav-row">
+    <a href="/" class="button secondary-btn">&larr; Início</a>
+    <a href="/novo" class="button">+ Criar vídeo</a>
+  </div>
+
+  <section class="card">
+    <h2>Meus vídeos</h2>
+    {% if items|length == 0 %}
+      <p class="muted">Você ainda não gerou nenhum vídeo. Clique em "Criar vídeo" para começar.</p>
+    {% else %}
+    <div class="video-grid">
+      {% for it in items %}
+      <div class="video-card">
+        <a href="{{ it.preview_url }}" target="_blank">
+          <img src="{{ it.thumb_url }}" onerror="this.style.visibility='hidden'">
+        </a>
+        <div class="video-info">
+          <div class="video-title">{{ it.title }}</div>
+          <div class="video-meta">{{ "%.0f"|format(it.duration) }}s · {{ it.orientation }}</div>
+          <a href="{{ it.download_url }}" class="button small-btn">⬇ Baixar</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </section>
+</main>
+</body>
+</html>
