@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portugal Online — Editor Automático</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">🇵🇹 Portugal Online <span>editor automático</span></div>
+  <a href="/logout" class="logout-link">Sair</a>
+</header>
+
+<main class="container">
+
+  <div class="nav-row">
+    <a href="/" class="button secondary-btn">&larr; Início</a>
+    <a href="/biblioteca" class="button secondary-btn">🗂️ Meus vídeos</a>
+  </div>
+
+  <section class="card" id="upload-card">
+    <h2>1. Envie os takes</h2>
+    <p class="muted">Selecione todos os vídeos do mesmo vídeo final (fachada, cardápio, couvert, entrada, prato, vinho...). Funciona no computador e no celular (pode usar a câmera direto).</p>
+    <input type="file" id="file-input" accept="video/*" multiple capture="environment">
+    <label>Nome do vídeo
+      <input type="text" id="video-title" placeholder="Ex: Sabores do Campo - review">
+    </label>
+    <div class="row">
+      <label class="checkbox-row">
+        <input type="checkbox" id="auto-cut">
+        Cortar automaticamente trechos escuros/silêncio longo
+      </label>
+      <label>Sensibilidade (se corte automático ligado)
+        <select id="sensitivity">
+          <option value="baixo">Baixa (corta pouco)</option>
+          <option value="medio" selected>Média</option>
+          <option value="alto">Alta (corta mais)</option>
+        </select>
+      </label>
+      <label>Formato final
+        <select id="orientation">
+          <option value="vertical" selected>Vertical (Reels/Shorts)</option>
+          <option value="horizontal">Horizontal (YouTube)</option>
+        </select>
+      </label>
+    </div>
+    <p class="muted">Por padrão o corte automático fica <b>desligado</b>: os takes são usados quase inteiros, sem risco de cortar frases no meio. Ligue a opção acima só se quiser que trechos escuros/silenciosos sejam removidos automaticamente.</p>
+    <button id="btn-upload">Enviar e analisar</button>
+    <div id="upload-status" class="status"></div>
+  </section>
+
+  <section class="card" id="trends-card">
+    <h2>📈 Tendências para hoje</h2>
+    <div id="trends-body" class="muted">Carregando sugestões...</div>
+  </section>
+
+  <section class="card hidden" id="clips-card">
+    <h2>2. Revise os trechos detectados</h2>
+    <p class="muted">A IA já marcou e removeu trechos escuros, tremidos, desfocados ou com silêncio longo. Ajuste a categoria e, se quiser, escreva um texto (ex: preço do prato) que vai aparecer gravado no vídeo.</p>
+    <div id="clips-list"></div>
+    <button id="btn-render">3. Gerar vídeo final</button>
+    <div id="render-status" class="status"></div>
+  </section>
+
+  <section class="card hidden" id="result-card">
+    <h2>✅ Vídeo pronto</h2>
+    <video id="result-video" controls playsinline></video>
+    <a id="download-link" class="button" download>Baixar vídeo final</a>
+    <a href="/biblioteca" class="button secondary-btn">Ver na biblioteca</a>
+  </section>
+
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

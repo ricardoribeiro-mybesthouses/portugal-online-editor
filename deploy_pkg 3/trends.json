@@ -1,0 +1,36 @@
+{
+  "atualizado_em": "2026-06-30",
+  "fonte": "Curadoria manual a partir de pesquisas sobre tendências de Reels/Shorts de restaurantes (2026). Ver README sobre como ligar uma fonte ao vivo (Google Trends / API de LLM).",
+  "formatos_que_mais_performam": [
+    "Vídeos curtos de 7 a 15s viralizam mais que os de 90s em conteúdo de restaurante",
+    "Prato sendo montado em câmera lenta (plating)",
+    "Bastidores da cozinha / dia a dia do restaurante",
+    "Reação autêntica de quem prova o prato (gera muito save/share)",
+    "Revelar o preço na tela costuma travar a atenção (efeito 'quanto custa')",
+    "Luz natural rende 2 a 3x mais engajamento que luz artificial"
+  ],
+  "temas_em_alta": [
+    "Pratos com 'efeito uau' visual (chaos cakes, butter boards, apresentações exageradas)",
+    "Combinações de sabor 'swicy' (doce + picante) e tropicais (maracujá, dragon fruit)",
+    "Couvert e entradas surpresa de restaurantes portugueses",
+    "Carta de vinhos / harmonização vinho + prato",
+    "Preço justo vs caro - comparações e 'vale a pena?'",
+    "Fachada e ambiente do restaurante (primeira impressão)"
+  ],
+  "horarios_sugeridos": [
+    "11h-13h (hora do almoço)",
+    "18h-21h (hora do jantar / planejamento do que comer)"
+  ],
+  "hashtags_sugeridas": [
+    "#portugalonline", "#comerempPortugal", "#restauranteportugal",
+    "#gastronomiaportuguesa", "#ondecomerportugal", "#reviewderestaurante",
+    "#foodie", "#viajarportugal", "#vinhoportugues", "#couvert"
+  ],
+  "ganchos_de_titulo": [
+    "Esse couvert custa quanto? Você não vai acreditar",
+    "Testei o restaurante mais [comentado] de [cidade]",
+    "O prato mais caro do cardápio vale a pena?",
+    "Fachada simples, comida surpreendente",
+    "Harmonizei vinho com esse prato e olha o resultado"
+  ]
+}
